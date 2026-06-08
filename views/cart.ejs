@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Cart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<div class="w-full min-h-screen px-6 lg:px-20 py-10">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-3">
+    <h2 class="text-2xl font-semibold">My Cart</h2>
+    <div class="flex items-center gap-4">
+      <a class="text-blue-600 hover:underline" href="/shop">Back to Shop</a>
+      <a class="text-blue-600 hover:underline" href="/users/orders">My Orders</a>
+    </div>
+  </div>
+
+  <% if (!cartItems.length) { %>
+    <div class="bg-white p-6 rounded shadow">
+      <p class="text-gray-600 mb-4">Your cart is empty.</p>
+      <a class="inline-block px-4 py-2 bg-blue-600 text-white rounded" href="/shop">Go to Shop</a>
+    </div>
+  <% } else { %>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 space-y-4">
+        <% cartItems.forEach(item => { %>
+          <div class="bg-white p-4 rounded shadow flex gap-4">
+            <div class="w-24 h-24 rounded overflow-hidden flex items-center justify-center" style="background-color:<%= item.bgcolor %>">
+              <img class="h-full object-contain" src="data:image/png;base64,<%= item.image.toString('base64') %>" />
+            </div>
+            <div class="flex-1">
+              <h3 class="font-semibold text-lg"><%= item.name %></h3>
+              <p class="text-gray-600">Price: Rs. <%= item.price %></p>
+              <p class="text-gray-600">Discount: Rs. <%= item.discount || 0 %></p>
+              <p class="text-green-700 font-medium">Final: Rs. <%= (item.price || 0) - (item.discount || 0) %></p>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="bg-white p-5 rounded shadow h-fit">
+        <h3 class="text-xl font-semibold mb-4">Summary</h3>
+        <p class="text-gray-700 mb-2">Items: <%= cartItems.length %></p>
+        <p class="text-gray-700 mb-4">Total Amount: Rs. <%= totalAmount %></p>
+
+        <form action="/users/buy" method="post">
+          <button class="w-full px-4 py-2 bg-green-600 text-white rounded">Buy Now</button>
+        </form>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+</body>
+</html>
